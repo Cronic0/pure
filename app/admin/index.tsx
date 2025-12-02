@@ -227,11 +227,10 @@ const styles = StyleSheet.create({
     },
     card: {
         flex: 1,
-        minHeight: 160,
-        maxHeight: 180,
+        minHeight: 140,
         borderRadius: 24,
         overflow: 'hidden',
-        backgroundColor: 'rgba(30, 41, 59, 0.6)', // Slate 800 with opacity
+        backgroundColor: 'rgba(30, 41, 59, 0.6)',
         borderWidth: 1,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 10 },
@@ -304,6 +303,7 @@ const styles = StyleSheet.create({
     cardTextContainer: {
         flex: 1,
         justifyContent: 'center',
+        minWidth: 0,
     },
     cardLabel: {
         fontSize: 11,
@@ -315,16 +315,17 @@ const styles = StyleSheet.create({
         textTransform: 'uppercase',
     },
     cardTitle: {
-        fontSize: 24,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#FFF',
         marginBottom: 4,
-        letterSpacing: 0.5,
+        letterSpacing: 0.3,
     },
     cardSubtitle: {
-        fontSize: 14,
+        fontSize: 13,
         color: LightColors.textSecondary,
         opacity: 0.7,
+        lineHeight: 18,
     },
     arrowContainer: {
         width: 40,

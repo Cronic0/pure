@@ -358,6 +358,11 @@ export async function fetchSetting(key: string): Promise<any | null> {
             // No rows returned, setting doesn't exist yet
             return null;
         }
+        if (error.code === 'PGRST204') {
+            // Column not found (schema mismatch), return null to use defaults
+            console.warn('Settings table schema mismatch (PGRST204). Using defaults.');
+            return null;
+        }
         console.error('Error fetching setting:', error);
         throw error;
     }

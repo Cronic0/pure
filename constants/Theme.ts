@@ -1,68 +1,68 @@
 import { Platform, TextStyle } from 'react-native';
 
 export const Colors = {
-    // Andalusian Palette
-    background: '#FFFFFF', // White washed walls
-    surface: '#FDFBF7', // Warm off-white
-    primary: '#007A33', // Andalusian Green
-    primaryDark: '#005522',
-    secondary: '#F7B500', // Albero Yellow
-    secondaryDark: '#C49000',
-    accent: '#AC162C', // Almagra Red
-    text: '#2D1A13', // Dark Wood for text
-    textSecondary: '#5D4037',
-    border: '#E2E8F0',
+    // Premium Beach Club Palette
+    background: '#FAFAFA', // Off-white luxury
+    surface: '#FFFFFF', // Crisp white for contrast
+    primary: '#00D4C4', // Refined turquoise
+    primaryDark: '#00A89E', // Deeper turquoise
+    secondary: '#0A0A0A', // Deep black
+    secondaryDark: '#000000',
+    accent: '#F5E6D3', // Warm sand
+    text: '#0A0A0A', // Deep black for clarity
+    textSecondary: '#6B6B6B', // Refined gray
+    border: '#ECECEC', // Subtle border
     error: '#EF4444',
-    success: '#10B981',
-    overlay: 'rgba(0, 51, 0, 0.6)', // Dark green overlay
+    success: '#00D4C4',
+    overlay: 'rgba(10, 10, 10, 0.4)', // Sophisticated overlay
 };
 
 export const LightColors = {
-    background: '#F8FAFC',
+    background: '#FAFAFA',
     surface: '#FFFFFF',
-    primary: '#007A33',
-    primaryDark: '#005522',
-    secondary: '#F7B500',
-    secondaryDark: '#C49000',
-    text: '#0F172A',
-    textSecondary: '#64748B',
-    border: '#E2E8F0',
-    error: '#DC2626',
-    success: '#059669',
-    cardShadow: 'rgba(148, 163, 184, 0.1)',
-    overlay: 'rgba(255, 255, 255, 0.9)',
+    primary: '#00D4C4',
+    primaryDark: '#00A89E',
+    secondary: '#0A0A0A',
+    secondaryDark: '#000000',
+    text: '#0A0A0A',
+    textSecondary: '#6B6B6B',
+    border: '#ECECEC',
+    error: '#EF4444',
+    success: '#00D4C4',
+    cardShadow: 'rgba(0, 0, 0, 0.02)', // Ultra-subtle
+    overlay: 'rgba(255, 255, 255, 0.98)',
 };
 
 export const Spacing = {
-    xs: 4,
-    s: 8,
-    m: 16,
-    l: 24,
-    xl: 32,
-    xxl: 48,
+    xs: 12,
+    s: 24,
+    m: 36,
+    l: 48,
+    xl: 72,
+    xxl: 96,
 };
 
 export const Shadows = {
     small: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3,
-        elevation: 2,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.02,
+        shadowRadius: 2,
+        elevation: 1,
     },
     medium: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 6,
-        elevation: 4,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.03,
+        shadowRadius: 4,
+        elevation: 2,
     },
     large: {
-        shadowColor: Colors.primary,
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.2,
-        shadowRadius: 20,
-        elevation: 10,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.04,
+        shadowRadius: 8,
+        elevation: 3,
     },
 };
 
@@ -76,58 +76,64 @@ interface TypographyStyles {
     button: TextStyle;
 }
 
-const fontPrimary = Platform.select({ ios: 'System', android: 'Roboto', web: 'Inter, sans-serif' });
-const fontDisplay = Platform.select({ ios: 'Georgia', android: 'serif', web: 'Playfair Display, serif' }); // Elegant Serif for headers
+const fontPrimary = Platform.select({
+    ios: 'System',
+    android: 'Roboto',
+    web: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif'
+});
 
 export const Typography: TypographyStyles = {
     h1: {
-        fontFamily: fontDisplay,
-        fontSize: 48, // Increased size for impact
-        fontWeight: '700',
-        letterSpacing: -0.5,
+        fontFamily: fontPrimary,
+        fontSize: 64,
+        fontWeight: '200', // Ultra-light for luxury
+        letterSpacing: -1,
         color: Colors.text,
+        lineHeight: 72,
     },
     h2: {
-        fontFamily: fontDisplay,
-        fontSize: 32,
-        fontWeight: '600',
-        letterSpacing: 0.5,
+        fontFamily: fontPrimary,
+        fontSize: 36,
+        fontWeight: '200',
+        letterSpacing: -0.5,
         color: Colors.text,
+        lineHeight: 44,
     },
     h3: {
-        fontFamily: fontDisplay,
+        fontFamily: fontPrimary,
         fontSize: 24,
-        fontWeight: '600',
-        letterSpacing: 0.25,
+        fontWeight: '300',
+        letterSpacing: 0,
         color: Colors.text,
+        lineHeight: 32,
     },
     body: {
         fontFamily: fontPrimary,
-        fontSize: 16,
-        lineHeight: 24,
-        fontWeight: '400',
+        fontSize: 17,
+        lineHeight: 30, // 1.76 ratio for luxury
+        fontWeight: '300',
         color: Colors.textSecondary,
     },
     caption: {
         fontFamily: fontPrimary,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 13,
+        lineHeight: 22,
         letterSpacing: 0.5,
-        fontWeight: '500',
+        fontWeight: '300',
         color: Colors.textSecondary,
     },
     price: {
-        fontFamily: fontDisplay, // Serif for prices looks premium
-        fontSize: 20,
-        fontWeight: '700',
-        letterSpacing: 0.5,
+        fontFamily: fontPrimary,
+        fontSize: 28,
+        fontWeight: '300',
+        letterSpacing: -0.5,
         color: Colors.primary,
     },
     button: {
         fontFamily: fontPrimary,
-        fontSize: 16,
-        fontWeight: '700',
-        letterSpacing: 1.5,
+        fontSize: 15,
+        fontWeight: '400',
+        letterSpacing: 1,
         textTransform: 'uppercase',
     },
 };

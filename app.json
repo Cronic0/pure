@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "GastroCode Demo",
-    "slug": "gastrocode-pure-beach",
+    "name": "Pure Beach Club",
+    "slug": "pure-beach-club",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

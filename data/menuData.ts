@@ -17,7 +17,7 @@ export interface MenuItem {
 }
 
 export const CATEGORIES = [
-    { id: 'el-trebol', title: 'Venta El Cotin', icon: 'home' },
+    { id: 'pure-beach-club', title: 'Pure Beach Club', icon: 'heart' },
     { id: 'desayunos', title: 'Desayunos', icon: 'coffee' },
     { id: 'entrantes', title: 'Entrantes', icon: 'silverware-fork-knife' },
     { id: 'principales', title: 'Principales', icon: 'food-steak' },

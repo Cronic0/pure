@@ -1,41 +1,22 @@
 
+
 import { GastroCodeLogo } from '@/components/GastroCodeLogo';
-import { Colors, Shadows, Spacing, Typography } from '@/constants/Theme';
+import { Colors, Spacing, Typography } from '@/constants/Theme';
 import { Language } from '@/constants/Translations';
 import { useAnalytics } from '@/context/AnalyticsContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link, useRouter } from 'expo-router';
-import React, { useEffect } from 'react';
-import { Dimensions, ImageBackground, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, {
-    FadeIn,
-    FadeInDown,
-    useAnimatedStyle,
-    useSharedValue,
-    withDelay,
-    withSpring,
-    withTiming
-} from 'react-native-reanimated';
-
-const { width, height } = Dimensions.get('window');
+import React from 'react';
+import { ImageBackground, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 export default function LandingPage() {
     const router = useRouter();
-    const { language, setLanguage, t } = useLanguage();
+    const { language, setLanguage } = useLanguage();
     const { trackLanguage, trackSessionStart } = useAnalytics();
     const languages: Language[] = ['es', 'en', 'fr', 'de'];
-
-    // Animation values
-    const titleOpacity = useSharedValue(0);
-    const titleTranslateY = useSharedValue(50);
-    const contentOpacity = useSharedValue(0);
-
-    useEffect(() => {
-        titleOpacity.value = withDelay(300, withTiming(1, { duration: 1000 }));
-        titleTranslateY.value = withDelay(300, withSpring(0, { damping: 12 }));
-        contentOpacity.value = withDelay(800, withTiming(1, { duration: 800 }));
-    }, []);
 
     const handleViewMenu = () => {
         trackSessionStart();
@@ -43,95 +24,97 @@ export default function LandingPage() {
         router.push('/menu');
     };
 
-    const titleStyle = useAnimatedStyle(() => ({
-        opacity: titleOpacity.value,
-        transform: [{ translateY: titleTranslateY.value }],
-    }));
-
-    const contentStyle = useAnimatedStyle(() => ({
-        opacity: contentOpacity.value,
-    }));
-
     return (
         <View style={styles.container}>
             <ImageBackground
-                source={require('@/assets/andalusian_patio.png')}
+                source={require('@/assets/images/hero_restaurant.png')}
                 style={styles.background}
                 resizeMode="cover"
             >
                 <LinearGradient
-                    colors={['rgba(0, 0, 0, 0.4)', 'rgba(0, 0, 0, 0.7)']} // Darker overlay for better text contrast
+                    colors={['rgba(20, 20, 20, 0.6)', 'rgba(240, 240, 240, 0.75)']}
                     style={styles.overlay}
                 >
                     <View style={styles.safeArea}>
+                        {/* Minimal Logo */}
+                        <View style={styles.headerTop}>
+                            <GastroCodeLogo variant="light" size={16} style={{ opacity: 0.85 }} />
+                        </View>
 
-                        {/* Header / Logo Area */}
-                        <Animated.View entering={FadeInDown.delay(200).duration(800)} style={styles.headerTop}>
-                            <GastroCodeLogo variant="light" size={24} style={{ opacity: 0.9 }} />
-                        </Animated.View>
+                        {/* Centered Hero */}
+                        <Animated.View entering={FadeIn.delay(200).duration(1200)} style={styles.heroCenter}>
+                            <MaterialCommunityIcons
+                                name="heart"
+                                size={100}
+                                color="rgba(255, 255, 255, 0.95)"
+                                style={styles.heartIcon}
+                            />
 
-                        {/* Main Content */}
-                        <View style={styles.mainContent}>
-                            <Animated.View style={[styles.titleContainer, titleStyle]}>
+                            {/* Pure Beach Club Title */}
+                            <Animated.Text
+                                entering={FadeIn.delay(300).duration(1000)}
+                                style={styles.heroTitle}
+                            >
+                                Pure Beach Club
+                            </Animated.Text>
 
-                                <Text style={styles.welcomeText}>{t('welcome')}</Text>
-                                <Text style={styles.mainTitle}>Venta</Text>
-                                <Text style={styles.mainTitleAccent}>el Cotin</Text>
-                                <View style={styles.separator} />
-                                <Text style={styles.tagline}>Tradición que se come con el alma</Text>
-                            </Animated.View>
-
-                            <Animated.View style={[styles.actionContainer, contentStyle]}>
+                            {/* Enter Button */}
+                            <Animated.View entering={FadeIn.delay(500).duration(800)}>
                                 <Pressable
                                     style={({ pressed }) => [
-                                        styles.primaryButton,
-                                        pressed && styles.primaryButtonPressed
+                                        styles.ctaButton,
+                                        pressed && styles.ctaButtonPressed
                                     ]}
                                     onPress={handleViewMenu}
                                 >
-                                    <LinearGradient
-                                        colors={[Colors.primary, Colors.primaryDark]}
-                                        start={{ x: 0, y: 0 }}
-                                        end={{ x: 1, y: 1 }}
-                                        style={styles.gradientButton}
-                                    >
-                                        <Text style={styles.primaryButtonText}>{t('viewMenu')}</Text>
-                                    </LinearGradient>
+                                    <Text style={styles.ctaText}>ENTER</Text>
+                                    <MaterialCommunityIcons name="arrow-right" size={16} color="#FFF" />
                                 </Pressable>
-
-                                {/* Language Selector */}
-                                <View style={styles.languageWrapper}>
-                                    <View style={styles.languageContainer}>
-                                        {languages.map((lang, index) => (
-                                            <Pressable
-                                                key={lang}
-                                                onPress={() => setLanguage(lang)}
-                                                style={[
-                                                    styles.langButton,
-                                                    language === lang && styles.langButtonActive
-                                                ]}
-                                            >
-                                                <Text style={[
-                                                    styles.langText,
-                                                    language === lang && styles.langTextActive
-                                                ]}>
-                                                    {lang.toUpperCase()}
-                                                </Text>
-                                            </Pressable>
-                                        ))}
-                                    </View>
-                                </View>
                             </Animated.View>
-                        </View>
 
-                        {/* Footer */}
-                        <Animated.View entering={FadeIn.delay(1200)} style={styles.footer}>
+                            {/* Separator */}
+                            <Animated.View
+                                entering={FadeIn.delay(600).duration(800)}
+                                style={styles.separator}
+                            />
+
+                            {/* Subtitle */}
+                            <Animated.Text
+                                entering={FadeIn.delay(700).duration(1000)}
+                                style={styles.heroSubtitle}
+                            >
+                                Experience luxury by the Mediterranean
+                            </Animated.Text>
+                        </Animated.View>
+
+                        {/* Bottom Languages */}
+                        <View style={styles.bottomSection}>
+                            <View style={styles.languageRow}>
+                                {languages.map((lang) => (
+                                    <Pressable
+                                        key={lang}
+                                        onPress={() => setLanguage(lang)}
+                                        style={[
+                                            styles.langDot,
+                                            language === lang && styles.langDotActive
+                                        ]}
+                                    >
+                                        <Text style={[
+                                            styles.langText,
+                                            language === lang && styles.langTextActive
+                                        ]}>
+                                            {lang.toUpperCase()}
+                                        </Text>
+                                    </Pressable>
+                                ))}
+                            </View>
+
                             <Link href="/admin/login" asChild>
                                 <Pressable>
-                                    <Text style={styles.footerText}>POWERED BY GASTROCODE</Text>
+                                    <Text style={styles.footerText}>Powered by GastroCode</Text>
                                 </Pressable>
                             </Link>
-                        </Animated.View>
+                        </View>
                     </View>
                 </LinearGradient>
             </ImageBackground>
@@ -142,7 +125,6 @@ export default function LandingPage() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
     },
     background: {
         flex: 1,
@@ -156,143 +138,105 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: Spacing.l,
         paddingTop: Platform.OS === 'ios' ? 60 : 40,
-        paddingBottom: 40,
+        paddingBottom: Spacing.l,
         justifyContent: 'space-between',
     },
     headerTop: {
         alignItems: 'center',
     },
-    mainContent: {
+    heroCenter: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        gap: Spacing.xl,
+        gap: Spacing.l,
     },
-    titleContainer: {
-        alignItems: 'center',
+    heartIcon: {
+        marginBottom: Spacing.m,
     },
-    welcomeText: {
-        ...Typography.caption,
-        color: Colors.secondary,
-        fontSize: 14,
-        letterSpacing: 3,
-        marginBottom: Spacing.s,
-        textTransform: 'uppercase',
-        fontWeight: '700',
-    },
-    mainTitle: {
+    heroTitle: {
         ...Typography.h1,
-        fontFamily: 'serif',
+        fontSize: 80,
+        lineHeight: 88,
+        textAlign: 'center',
+        fontWeight: '100',
+        letterSpacing: -2,
         color: '#FFFFFF',
-        fontSize: 72, // Larger for impact
-        lineHeight: 78,
-        textAlign: 'center',
-        textShadowColor: 'rgba(0,0,0,0.9)',
-        textShadowOffset: { width: 2, height: 2 },
-        textShadowRadius: 15,
-        marginBottom: -12, // Tighten spacing
-    },
-    mainTitleAccent: {
-        ...Typography.h1,
-        fontFamily: 'serif',
-        fontSize: 52,
-        lineHeight: 60,
-        textAlign: 'center',
-        color: '#FFD700', // Warmer Gold
-        fontStyle: 'italic',
-        textShadowColor: 'rgba(0,0,0,0.9)',
-        textShadowOffset: { width: 2, height: 2 },
-        textShadowRadius: 15,
+        textShadowColor: 'rgba(0, 0, 0, 0.3)',
+        textShadowOffset: { width: 0, height: 2 },
+        textShadowRadius: 8,
     },
     separator: {
         width: 80,
-        height: 3,
-        backgroundColor: '#FFD700',
-        marginVertical: Spacing.l,
-        borderRadius: 2,
-        opacity: 0.8,
+        height: 1,
+        backgroundColor: 'rgba(255, 255, 255, 0.4)',
+        marginVertical: Spacing.m,
     },
-    tagline: {
+    heroSubtitle: {
         ...Typography.body,
-        color: '#E2E8F0',
-        fontSize: 18,
+        fontSize: 16,
+        letterSpacing: 2,
+        textTransform: 'uppercase',
+        fontWeight: '300',
+        color: 'rgba(255, 255, 255, 0.9)',
         textAlign: 'center',
-        maxWidth: 300,
-        opacity: 0.9,
     },
-    heroLogo: {
-        width: 120,
-        height: 120,
-        marginBottom: Spacing.m,
-        tintColor: '#D4A574', // Optional: tint to match gold accent if desired, or remove for full color
-    },
-    actionContainer: {
-        width: '100%',
+    ctaButton: {
+        backgroundColor: Colors.primary,
+        paddingHorizontal: 40,
+        paddingVertical: 14,
+        flexDirection: 'row',
         alignItems: 'center',
-        gap: Spacing.l,
-        marginTop: Spacing.xl,
+        gap: Spacing.s,
+        borderRadius: 4,
+        shadowColor: Colors.primary,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 8,
     },
-    primaryButton: {
-        width: '100%',
-        maxWidth: 320,
-        height: 56,
-        borderRadius: 28,
-        ...Shadows.large,
-        overflow: 'hidden',
-        alignSelf: 'center', // Ensure it centers itself if needed
-    },
-    primaryButtonPressed: {
+    ctaButtonPressed: {
+        opacity: 0.8,
         transform: [{ scale: 0.98 }],
-        opacity: 0.9,
     },
-    gradientButton: {
-        width: '100%',
-        height: '100%',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    primaryButtonText: {
+    ctaText: {
         ...Typography.button,
         color: '#FFFFFF',
-        fontSize: 16,
+        fontSize: 14,
+        fontWeight: '600',
+        letterSpacing: 2,
     },
-    languageWrapper: {
-        borderRadius: 20,
-        overflow: 'hidden',
-        ...Shadows.medium,
+    bottomSection: {
+        alignItems: 'center',
+        gap: Spacing.l,
     },
-    languageContainer: {
+    languageRow: {
         flexDirection: 'row',
-        padding: 4,
-        backgroundColor: 'rgba(0,0,0,0.4)', // Replaced BlurView with semi-transparent background
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.1)',
+        gap: Spacing.m,
     },
-    langButton: {
+    langDot: {
+        paddingHorizontal: Spacing.s,
         paddingVertical: 8,
-        paddingHorizontal: 16,
-        borderRadius: 16,
+        borderBottomWidth: 2,
+        borderBottomColor: 'transparent',
     },
-    langButtonActive: {
-        backgroundColor: Colors.surface,
+    langDotActive: {
+        borderBottomWidth: 2,
+        borderBottomColor: 'rgba(255, 255, 255, 0.9)',
     },
     langText: {
-        ...Typography.caption,
-        color: 'rgba(255,255,255,0.7)',
-        fontWeight: '600',
+        fontSize: 11,
+        color: 'rgba(255, 255, 255, 0.95)',
+        fontWeight: '400',
+        letterSpacing: 1,
     },
     langTextActive: {
-        color: Colors.text, // Dark text on white surface
-        fontWeight: '800',
-    },
-    footer: {
-        alignItems: 'center',
+        color: '#FFFFFF',
+        fontWeight: '600',
     },
     footerText: {
-        ...Typography.caption,
-        color: 'rgba(255,255,255,0.4)',
-        fontSize: 10,
-        letterSpacing: 2,
-    }
+        fontSize: 11,
+        color: 'rgba(255, 255, 255, 0.85)',
+        letterSpacing: 1.5,
+        fontWeight: '300',
+    },
 });
